@@ -55,3 +55,26 @@
     });
   }
 })();
+
+// Кнопка «Скопировать адрес»
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  var label = btn.textContent;
+  btn.addEventListener('click', function () {
+    var text = btn.getAttribute('data-copy');
+    var done = function () {
+      btn.textContent = 'Адрес скопирован';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = label; btn.classList.remove('copied'); }, 2500);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Скопируйте адрес:', text); }
+      document.body.removeChild(ta);
+    }
+  });
+});
