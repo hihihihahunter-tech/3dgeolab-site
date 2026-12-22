@@ -340,3 +340,9 @@ nav a{margin-left:18px}
   .hero2 .sheet{order:-1}
   .hero2 .lead{font-size:18px}
 }
+
+/* копирование адреса */
+button.btn{cursor:pointer;font-family:var(--sans)}
+p.mail-big{margin:0}
+.copy-hint{margin-top:14px;font-size:15px;color:var(--ink-soft)}
+.btn.copied{background:var(--water);border-color:var(--water);color:#fff}
